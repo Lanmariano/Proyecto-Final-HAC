@@ -1,0 +1,5 @@
+"modelo","poblacion","termino","coef","error_estandar","ic95_inf","ic95_sup","p","n_obs","municipios","n_estados","prob_base_previo_no_competido","unidad"
+"I1","log_pob","Competido, antes del año previo (2021T3-2023T1)",0.0358233430069489,0.67411075657567,-1.33903460938959,1.41068129540349,0.957960050059243,16351,1974,32,17.9061602298118,"pp de probabilidad trimestral de llegada"
+"I1","log_pob","Competido x año previo (2023T2-2024T1), adicional",8.57939791741421,1.6244863024016,5.26623626017937,11.892559574649,9.58616497572628e-06,16351,1974,32,17.9061602298118,"pp de probabilidad trimestral de llegada"
+"I2","dec_pob","Competido, antes del año previo (2021T3-2023T1)",0.0688418958662741,0.694635206941573,-1.34787594903142,1.48555974076396,0.921692920123145,16351,1974,32,17.9061602298118,"pp de probabilidad trimestral de llegada"
+"I2","dec_pob","Competido x año previo (2023T2-2024T1), adicional",8.4833357566484,1.62019946586028,5.17891716018207,11.7877543531147,1.09169531496364e-05,16351,1974,32,17.9061602298118,"pp de probabilidad trimestral de llegada"

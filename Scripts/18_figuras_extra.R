@@ -19,7 +19,7 @@
 #       con IC de Wilson y el número de municipios en cada tramo. En magenta, los tramos
 #       "competidos" (|margen| < 10).
 #
-# Errores: agrupados por estado, HC1 con ajuste, t con G - 1 gl (igual que 16 y que el 14 de Razo, pendiente).
+# Errores: agrupados por estado, HC1 con ajuste, t con G - 1 gl (igual que 16 y 19).
 # Requiere: base_maestra_v2.csv (11) y voto_federal_morena.csv (14).
 # Produce:  tab24_quitando_un_estado.csv, tab24b_llegada_por_margen.csv y las dos figuras
 #           en Output/figuras/{documento,diapositivas}/.

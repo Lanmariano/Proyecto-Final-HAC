@@ -2,7 +2,7 @@
 
 **Proyecto:** Banco del Bienestar: llegada de sucursales, marginación y Morena (2021T2 a 2024T1).
 **Curso:** Herramientas de Análisis Cuantitativo (Adrián Lucardi), ITAM, otoño 2026.
-**Autores del código:** Lan (scripts 01 a 04) y Rodrigo Razo (scripts 05 a 18).
+**Autores del código:** Lan (scripts 01 a 04) y Rodrigo Razo (scripts 05 a 21).
 
 Esta carpeta es autónoma: tiene los datos crudos, todo el código y lo necesario para regenerar
 cada base limpia, tabla y figura desde cero, sin depender de ninguna otra carpeta.
@@ -22,9 +22,9 @@ Rscript --vanilla 00_master.R
 
 O desde RStudio: abrir `lucardi_conapo_MASTER.Rproj`, abrir `00_master.R` y presionar **Source**.
 
-Al terminar debe aparecer una tabla `RESUMEN` con los 19 pasos en `OK` y el mensaje
-`TODO CORRIÓ: 19 pasos.` La corrida completa tarda alrededor de un minuto y medio; el paso
-más lento es `09_vecinos.R` (geometría de los polígonos municipales).
+Al terminar debe aparecer una tabla `RESUMEN` con los 22 pasos en `OK` y el mensaje
+`TODO CORRIÓ: 22 pasos.` La corrida completa tarda entre un minuto y medio y cuatro minutos,
+según la máquina; el paso más lento es `09_vecinos.R` (geometría de los polígonos municipales).
 
 Si un paso falla, `00_master.R` se detiene en ese paso y muestra las últimas 30 líneas del error.
 No sigue con los siguientes, para que ninguna tabla se construya con datos viejos.
@@ -39,7 +39,7 @@ lucardi_conapo_MASTER/
 ├── lucardi_conapo_MASTER.Rproj            Proyecto de RStudio (define la raíz para here())
 ├── ARQUITECTURA_Y_FUNCIONAMIENTO_SISTEMA.md   Este documento
 ├── Cross_Reference_Master.xlsx            Mapa de scripts, bases, variables y afirmaciones
-├── Scripts/                               01 a 18, uno por etapa
+├── Scripts/                               01 a 21, uno por etapa
 ├── Raw_Data/                              Datos crudos (solo lectura)
 │   ├── datos_marginacion/                 CONAPO 2020 y su diccionario
 │   ├── datos_sucursales_bienestar/        Sucursales del Banco del Bienestar (CNBV) y su LEEME.md
@@ -98,16 +98,17 @@ ninguna tabla dependa de algo que quedó en la memoria de RStudio.
 | 16 | `16_simple_vs_multiple.R` | Regresión simple contra múltiple, y con población en deciles. | 11, 14, 15 | `tab19` |
 | 17 | `17_llegada_bisagra.R` | Llegada a municipios bisagra frente a bastiones y oposición. | 11, 14 | `tab22` |
 | 18 | `18_figuras_extra.R` | Robustez quitando un estado a la vez y llegada por tramos del margen 2021. | 11, 14 | `tab24`, `tab24b`, `fig22`, `fig23` |
+| 19 | `19_riesgo_y_competidos.R` | Panel de riesgo (municipio x trimestre): competido x año previo a la elección; sensibilidad de "municipio competido" (umbrales, wild bootstrap, deciles). | 11, 14 | `tab20`, `tab21` |
+| 20 | `20_competido_anio_previo.R` | El año previo a la elección: competidos, grupos electorales y necesidad; margen continuo; llegada por trimestre. | 11, 14, 19 (`tab20`) | `tab25` a `tab27b`; `fig24b` a `fig27b` |
+| 21 | `21_figuras_finales.R` | Figuras del documento: sucursales y llegadas por trimestre, premio electoral, simple contra múltiple, escalera de necesidad, resumen de asociaciones. | 11, 12, 14, 15 (`tab18`), 16 (`tab19`) | `fig01`, `fig02`, `fig13`, `fig14`, `fig28a`, `fig28b`, `fig29`; `tab28`, `tab28b`, `tab29` |
 
 Los números de la columna **Lee** se refieren a la salida del script con ese número. La lista
 completa de archivos, con dimensiones, llave y codificación, está en la pestaña
 `02_Bases_y_Salidas` del Excel.
 
-**Lugares reservados.** `00_master.R` marca con `# PENDIENTE` dónde entran tres scripts de Razo
-que todavía no están en el proyecto: `14_riesgo_y_competidos.R` (después del paso 16),
-`19_competido_anio_previo.R` (después del 18) y `15_figuras_finales.R` (al final). Para
-agregarlos: se copia el script a `Scripts/` con el siguiente número libre, se cambian sus rutas a
-`here()` y se agrega su línea al vector `pasos` en ese lugar.
+**Agregar un script.** Se copia a `Scripts/` con el siguiente número libre, se cambian sus rutas a
+`here()` (con `here::i_am("Scripts/NN_nombre.R")`) y se agrega su línea al vector `pasos` de
+`00_master.R`, después de los scripts cuyas salidas lee.
 
 ---
 
@@ -150,6 +151,7 @@ más de 0, la corrida se detiene antes del paso 13.
 | writexl | 2.0.1 | Exportar `morena_trimestral` a Excel |
 | sandwich | 3.1.3 | Errores estándar agrupados por estado (`vcovCL`, HC1) |
 | ggplot2 | 4.0.3 | Figuras |
+| patchwork | 1.3.2 | Une los dos paneles de `fig29` en una imagen (solo `21_figuras_finales.R`) |
 
 `sf` necesita las bibliotecas GDAL, GEOS y PROJ. En macOS vienen dentro del binario de CRAN, así
 que `install.packages("sf")` basta.
@@ -165,7 +167,7 @@ El sistema une cuatro cosas: **afirmación del reporte → línea de código →
 - **En el código**, cada afirmación del reporte tiene una etiqueta en un comentario, encima o al
   lado de la línea que la produce: `# REF-M07 ...`, `# REF-R42 ...`. La letra dice de qué bloque
   viene: **M** marginación (01), **B** bancos por trimestre (02), **V** bancos por municipio (03),
-  **E** electoral (04) y **R** scripts de Razo (05 a 18). Cada etiqueta vigente aparece una sola
+  **E** electoral (04) y **R** scripts de Razo (05 a 18; 19 a 21 todavía no tienen etiquetas). Cada etiqueta vigente aparece una sola
   vez en todo el proyecto.
 - **En el Excel**, la pestaña `04_Referencias_REF` tiene una fila por etiqueta: qué afirma, por
   qué, en qué script está, qué salida produce, la cifra y la fuente en APA.
@@ -213,8 +215,11 @@ también sus filas.
   texto están en UTF-8. La corrida también se probó sin `LANG`.
 - **Mismo resultado:** dos corridas desde cero dan archivos idénticos, byte por byte. La excepción
   son los `.xlsx`, que guardan la fecha en sus metadatos.
-- **Azar fijo:** el único paso con números aleatorios es el desplazamiento vertical de los puntos
-  de fig22 (`18_figuras_extra.R`), que fija `set.seed(1)`. Ninguna cifra depende del azar.
+- **Azar fijo:** tres pasos usan números aleatorios y cada uno fija su semilla:
+  `18_figuras_extra.R` (desplazamiento de los puntos de fig22, `set.seed(1)`),
+  `19_riesgo_y_competidos.R` (wild bootstrap, `set.seed(20261129)`) y
+  `20_competido_anio_previo.R` (k-means de necesidad, `set.seed(20261130)`). Correr dos veces da
+  archivos idénticos.
 - **Sin internet:** `06` y `07` traen la URL de las bases de Magar en GitHub, pero solo descargan
   si el archivo no está en `Raw_Data/`. Como sí está, la corrida no usa internet.
 
@@ -222,6 +227,6 @@ también sus filas.
 
 ## 8. Límites conocidos
 
-- Faltan tres scripts de Razo (sección 3, "Lugares reservados"). Las tablas y figuras que producen
-  (tab20, tab21, tab25, fig01, fig02, fig13, fig14, fig26 a fig29) no están en `Output/`.
 - La muestra principal es de 1,557 municipios y la especificación principal es sin ponderar.
+- `21_figuras_finales.R` muestra un aviso de ggplot2 4.0 (`geom_errorbarh()` está en desuso). No
+  es un error: la figura se genera igual.

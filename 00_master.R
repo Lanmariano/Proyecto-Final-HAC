@@ -16,7 +16,8 @@ here::i_am("00_master.R")
 ################################################################################
 
 paquetes <- c("pacman", "here", "tidyverse", "dplyr", "tidyr", "stringr", # REVISAMOS QUE ESTEN
-              "purrr", "sf", "writexl", "sandwich", "ggplot2")           # INSTALADOS LOS PAQUETES
+              "purrr", "sf", "writexl", "sandwich", "ggplot2",           # INSTALADOS LOS PAQUETES
+              "patchwork")
 faltan <- paquetes[!paquetes %in% rownames(installed.packages())]        # QUE USAN LOS SCRIPTS
 if (length(faltan) > 0) install.packages(faltan)
 
@@ -33,7 +34,7 @@ pasos <- c(                                   # DE MENOS A MAS: CADA PASO USA LO
   "Scripts/06_morena_municipal.R",            # márgenes de Morena 2018-2024
   "Scripts/07_morena_poder_2021T2.R",         # morena_poder_2021T2
   "Scripts/08_base_maestra.R",                # base_maestra (v1)
-  "Scripts/09_vecinos.R",                     # vecinos_distancias (el paso más lento: ~1 minuto)
+  "Scripts/09_vecinos.R",                     # vecinos_distancias (el paso más lento: 1 a 3 minutos)
   "Scripts/10_morena_trimestral.R",           # morena_trimestral
   "Scripts/11_base_maestra_v2.R",             # base_maestra_v2 y su diccionario
   "Scripts/12_validacion_2022T1.R",           # validacion_2022T1
@@ -42,11 +43,11 @@ pasos <- c(                                   # DE MENOS A MAS: CADA PASO USA LO
   "Scripts/14_voto_federal.R",                # voto_federal_morena, tab17
   "Scripts/15_eleccion_2024.R",               # voto_federal_2024, tab18
   "Scripts/16_simple_vs_multiple.R",          # tab19
-  # PENDIENTE: 14_riesgo_y_competidos.R de Razo (tab20, tab21)
   "Scripts/17_llegada_bisagra.R",             # tab22
-  "Scripts/18_figuras_extra.R"                # tab24, tab24b, fig22, fig23
-  # PENDIENTE: 19_competido_anio_previo.R de Razo (tab25, fig26, fig27)
-  # PENDIENTE: 15_figuras_finales.R de Razo (fig01, fig02, fig13, fig14, fig28, fig29)
+  "Scripts/18_figuras_extra.R",               # tab24, tab24b, fig22, fig23
+  "Scripts/19_riesgo_y_competidos.R",         # tab20, tab21
+  "Scripts/20_competido_anio_previo.R",       # tab25 a tab27b, fig24b a fig27b (usa tab20)
+  "Scripts/21_figuras_finales.R"              # fig01, fig02, fig13, fig14, fig28a, fig28b, fig29; tab28 a tab29
 )
 
 ################################################################################

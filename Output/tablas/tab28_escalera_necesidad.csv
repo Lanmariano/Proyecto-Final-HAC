@@ -1,0 +1,13 @@
+"variable","etiqueta","peldano","especificacion","coef","error_estandar","ic95_inf","ic95_sup","n"
+"sin_banca_2019","Sin banca comercial en 2019T4",1,"1. Sin controles",-29.4338329547047,10.7159580416704,-51.2891734717113,-7.57849243769812,1981
+"sin_banca_2019","Sin banca comercial en 2019T4",2,"2. + efectos fijos por estado",-14.2378291503661,3.41336332438571,-21.1994295478871,-7.27622875284505,1981
+"sin_banca_2019","Sin banca comercial en 2019T4",3,"3. + otra necesidad y usos y costumbres",-15.3599546694712,3.23472003769935,-21.9572096816869,-8.76269965725547,1981
+"sin_banca_2019","Sin banca comercial en 2019T4",4,"4. + log(población)",6.48876035265622,2.58377788881704,1.21911060591215,11.7584100994003,1981
+"sin_banca_2019","Sin banca comercial en 2019T4",5,"5. + log(población)²",2.73795968079856,1.87972385834145,-1.09576240380097,6.5716817653981,1981
+"sin_banca_2019","Sin banca comercial en 2019T4",6,"6. deciles de población en vez del log",0.449542145716719,2.06938765694505,-3.77100180642946,4.6700860978629,1981
+"marg_10","Marginación 2020 (−IM / 10: 10 puntos más marginado)",1,"1. Sin controles",-13.1631874474539,9.7964019058016,-33.1430808606396,6.81670596573188,1981
+"marg_10","Marginación 2020 (−IM / 10: 10 puntos más marginado)",2,"2. + efectos fijos por estado",1.62296082114578,3.70120309162843,-5.92569265207437,9.17161429436593,1981
+"marg_10","Marginación 2020 (−IM / 10: 10 puntos más marginado)",3,"3. + otra necesidad y usos y costumbres",8.36611732007122,3.3777830242894,1.47708342302346,15.255151217119,1981
+"marg_10","Marginación 2020 (−IM / 10: 10 puntos más marginado)",4,"4. + log(población)",5.56625333679909,2.42319095873715,0.624122793268476,10.5083838803297,1981
+"marg_10","Marginación 2020 (−IM / 10: 10 puntos más marginado)",5,"5. + log(población)²",2.49698237767536,2.56440118700803,-2.73314832518244,7.72711308053315,1981
+"marg_10","Marginación 2020 (−IM / 10: 10 puntos más marginado)",6,"6. deciles de población en vez del log",3.34847237145403,2.01774148723887,-0.766738523121528,7.46368326602958,1981

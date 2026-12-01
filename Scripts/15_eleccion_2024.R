@@ -15,7 +15,7 @@
 #      B1  cambio 2021->2024 (pp) ~ recibió sucursal, los 1,981 sin Bansefi
 #      B2  igual, controlando el voto de 2021 (por regresión a la media)
 #      B3  igual que B1, sin Oaxaca
-#    (B1-B3 son los que usa la figura fig13 del script de figuras finales de Razo, pendiente)
+#    (B1-B3 son los que usa la figura fig13 de 21_figuras_finales.R)
 #    REF-R75 Ojo: es una asociación. Las sucursales no se asignaron al azar y en 2024 Morena subió
 #    en casi todo el país; los efectos fijos por estado absorben lo común a cada estado.
 #

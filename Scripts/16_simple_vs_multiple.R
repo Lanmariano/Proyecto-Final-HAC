@@ -22,7 +22,7 @@
 #
 # No modifica la base maestra. Guarda:
 #   Output/tablas/tab19_simple_vs_multiple.csv
-# (La figura de este cuadro la hace el script de figuras finales de Razo, pendiente: fig14.)
+# (La figura de este cuadro la hace 21_figuras_finales.R: fig14.)
 #
 # Requiere: base_maestra_v2.csv (11), voto_federal_morena.csv (14) y
 # voto_federal_2024.csv (15). Paquetes: sandwich.
