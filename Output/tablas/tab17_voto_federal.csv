@@ -1,0 +1,8 @@
+"modelo","descripcion","resultado","variable","coef","error_estandar","ic95_inf","ic95_sup","unidad","n","n_estados","r2"
+"F1","Los 1,981 sin Bansefi; voto de la coalición de Morena 2021 (por 10 pp)","recibio_bin","coal_2021_10",1.12337923199381,0.68660008889209,-0.27695088159858,2.52370934558619,"pp",1974,32,0.427402069790913
+"F1","Los 1,981 sin Bansefi; voto de la coalición de Morena 2021 (por 10 pp)","recibio_bin","uyc",-10.1098920364327,2.69189654494344,-15.6000512361529,-4.61973283671248,"pp",1974,32,0.427402069790913
+"F2","Muestra principal de 1,557; voto de la coalición de Morena 2021 (por 10 pp)","recibio_bin","coal_2021_10",2.05932096878307,0.81261789817169,0.401975838679519,3.71666609888662,"pp",1553,32,0.280548976137074
+"F3","Los 1,981 sin Bansefi; voto de la coalición de Morena 2018 (por 10 pp)","recibio_bin","coal_2018_10",-0.752079656266002,0.897556771805079,-2.58265876126661,1.07849944873461,"pp",1970,32,0.425575317282366
+"F4","Los 1,981 sin Bansefi; voto 2021 y municipio competido (|margen| < 10 pp)","recibio_bin","coal_2021_10",1.34515146496406,0.59059297467213,0.140629151773001,2.54967377815513,"pp",1974,32,0.431507720037817
+"F4","Los 1,981 sin Bansefi; voto 2021 y municipio competido (|margen| < 10 pp)","recibio_bin","competido_2021",6.82675998880594,1.68120499805851,3.39791978911676,10.2556001884951,"pp",1974,32,0.431507720037817
+"F5","Trimestre de llegada entre los 1,481 que recibieron; voto 2021 (por 10 pp)","trim_llegada","coal_2021_10",-0.0690568800442133,0.0646642947436936,-0.200940578675717,0.0628268185872903,"trimestres",1475,32,0.157665917002786

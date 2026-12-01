@@ -1,0 +1,17 @@
+"periodo","fuente_banjercito","fuente_obs","n_banca_desarrollo","n_banjercito","n_bienestar","n_bienestar_obs","dif_neta","dif_abs_bansefi","dif_abs_sin_bansefi","mun_con_suc","mun_con_suc_obs","mun_sin_dato","sucursales_nuevas","llegadas_persistencia","llegadas_primera_aparicion","llegadas_serie_obs"
+"2021Q1","portafolio","serie_base",619,80,539,539,0,0,0,488,488,0,NA,NA,NA,NA
+"2021Q2","portafolio","serie_base",621,82,539,539,0,0,0,488,488,0,0,NA,NA,NA
+"2021Q3","portafolio","serie_base",633,83,550,550,0,0,0,489,489,0,11,1,1,1
+"2021Q4","portafolio","serie_base",627,83,544,544,0,0,0,481,481,0,-6,1,1,1
+"2022Q1","extrapolado_2021-12","modelo_portafolio",994,82,912,813,99,103,8,673,608,0,368,193,193,191
+"2022Q2","extrapolado_2021-12","modelo_portafolio",1179,83,1096,998,98,108,12,766,713,2,184,93,93,97
+"2022Q3","extrapolado_2021-12","modelo_portafolio",1409,83,1326,1224,102,112,13,877,835,3,230,111,111,113
+"2022Q4","extrapolado_2021-12","modelo_portafolio",1544,83,1461,1457,4,6,2,957,959,0,135,81,81,76
+"2023Q1","extrapolado_2021-12","modelo_portafolio",1934,83,1851,1846,5,10,3,1186,1187,0,390,226,226,225
+"2023Q2","extrapolado_2021-12","modelo_portafolio",2316,83,2233,2226,7,12,3,1415,1417,0,382,228,228,229
+"2023Q3","extrapolado_2021-12","modelo_portafolio",2606,83,2523,2515,8,13,3,1596,1597,0,290,178,178,178
+"2023Q4","extrapolado_2021-12","modelo_portafolio",2890,83,2807,2799,8,13,3,1751,1752,0,284,155,155,155
+"2024Q1","extrapolado_2021-12","modelo_portafolio",3333,83,3250,3242,8,13,5,1966,1967,0,443,214,214,215
+"2024Q2","extrapolado_2021-12","modelo_portafolio",3231,83,3148,3140,8,13,5,1963,1964,0,-102,NA,NA,NA
+"2024Q3","extrapolado_2021-12","modelo_portafolio",3232,83,3149,3140,9,14,5,1963,1964,0,1,NA,NA,NA
+"2024Q4","extrapolado_2021-12","modelo_portafolio",3232,83,3149,3140,9,14,5,1963,1964,0,0,NA,NA,NA
