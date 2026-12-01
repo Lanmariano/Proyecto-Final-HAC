@@ -104,7 +104,7 @@ etiqueta_trim <- function(x) sub("Q", "T", x)
 
 
 ################################################################################
-###                     fig01. SUCURSALES POR TRIMESTRE                      ###
+###                 REF-R98 fig01. SUCURSALES POR TRIMESTRE                  ###
 ################################################################################
 
 serie <- read.csv(here("Clean_Data", "validacion_2022T1.csv")) %>%
@@ -134,7 +134,7 @@ guardar("fig01_sucursales_trimestre.png", function(claro) {
 
 
 ################################################################################
-###           fig02. LLEGADAS POR TRIMESTRE Y LA ELECCIÓN DE 2024            ###
+###       REF-R99 fig02. LLEGADAS POR TRIMESTRE Y LA ELECCIÓN DE 2024        ###
 ################################################################################
 
 previo <- c("2023Q2", "2023Q3", "2023Q4", "2024Q1")
@@ -173,7 +173,7 @@ guardar("fig02_llegadas_trimestre_eleccion.png", function(claro) {
 
 
 ################################################################################
-###                       fig13. PREMIO ELECTORAL 2024                       ###
+###                  REF-R100 fig13. PREMIO ELECTORAL 2024                   ###
 ################################################################################
 
 t18 <- read.csv(file.path(reporte, "tab18_eleccion_2024.csv"))
@@ -204,7 +204,7 @@ guardar("fig13_premio_electoral.png", function(claro) {
 
 
 ################################################################################
-###                 fig14. REGRESIÓN SIMPLE CONTRA MÚLTIPLE                  ###
+###             REF-R101 fig14. REGRESIÓN SIMPLE CONTRA MÚLTIPLE             ###
 ################################################################################
 
 t19 <- read.csv(file.path(reporte, "tab19_simple_vs_multiple.csv"))
@@ -238,7 +238,7 @@ guardar("fig14_simple_vs_multiple.png", function(claro) {
     tema(claro) + theme(panel.grid.major.y = element_blank())
 }, ancho = 9.5, alto = 6.5)
 ################################################################################
-###             fig28. FIGURA 3 DEL REPORTE: NECESIDAD Y TAMAÑO              ###
+###         REF-R102 fig28. FIGURA 3 DEL REPORTE: NECESIDAD Y TAMAÑO         ###
 ################################################################################
 
 # Panel A (escalera). Para sin banca 2019 y para marginación (−IM/10, más necesidad = más
@@ -329,8 +329,8 @@ write.csv(tab28b, file.path(reporte, "tab28b_llegada_por_decil.csv"), row.names 
 
 
 ################################################################################
-###    fig29. FIGURA 4 DEL REPORTE: RESUMEN DE ASOCIACIONES CON LA MISMA     ###
-###                              ESPECIFICACIÓN                              ###
+###   REF-R103 fig29. FIGURA 4 DEL REPORTE: RESUMEN DE ASOCIACIONES CON LA   ###
+###                           MISMA ESPECIFICACIÓN                           ###
 ################################################################################
 
 # Todas las filas salen de tab19 (13_simple_vs_multiple.R), columna de deciles: efectos fijos

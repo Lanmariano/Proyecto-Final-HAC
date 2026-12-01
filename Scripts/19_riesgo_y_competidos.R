@@ -96,7 +96,7 @@ estimar <- function(datos, y, terminos, interes, efectos) {
 
 
 ################################################################################
-###           3. PARTE 1: PANEL DE RIESGO, COMPETIDO X AÑO PREVIO            ###
+###       REF-R90 3. PARTE 1: PANEL DE RIESGO, COMPETIDO X AÑO PREVIO        ###
 ################################################################################
 
 # Una fila por municipio y trimestre en riesgo.
@@ -148,7 +148,7 @@ write.csv(tab20, file.path(reporte, "tab20_competido_anio_previo_panel.csv"), ro
 
 
 ################################################################################
-###            4. PARTE 2: SENSIBILIDAD DE "MUNICIPIO COMPETIDO"             ###
+###        REF-R91 4. PARTE 2: SENSIBILIDAD DE "MUNICIPIO COMPETIDO"         ###
 ################################################################################
 
 datos_f4 <- sin_bansefi %>%

@@ -119,7 +119,7 @@ stopifnot(all(table(datos$necesidad) == c(537, 971, 457)))
 
 
 ################################################################################
-###                   2. PARTE 1: COMPETIDO, TRES MEDIDAS                    ###
+###               REF-R92 2. PARTE 1: COMPETIDO, TRES MEDIDAS                ###
 ################################################################################
 
 estimar <- function(d, respuesta, medida, descripcion) {
@@ -149,7 +149,7 @@ print(tab25 %>% mutate(across(where(is.numeric), ~ round(.x, 2))))
 
 
 ################################################################################
-###           3. PARTE 2: CONTEOS POR GRUPO ELECTORAL Y NECESIDAD            ###
+###       REF-R93 3. PARTE 2: CONTEOS POR GRUPO ELECTORAL Y NECESIDAD        ###
 ################################################################################
 
 conteos <- function(x) {
@@ -173,7 +173,7 @@ nombres_gr  <- c(bastion = "Bastión de Morena", intermedio = "Intermedio", opos
 
 
 ################################################################################
-###         4. VERSIONES AJUSTADAS POR POBLACIÓN (FIGURAS 24b Y 25b)         ###
+###     REF-R94 4. VERSIONES AJUSTADAS POR POBLACIÓN (FIGURAS 24b Y 25b)     ###
 ################################################################################
 
 # Los porcentajes crudos se ajustan por población (y por los
@@ -311,8 +311,8 @@ write.csv(tab25g, file.path(reporte, "tab25g_grupo_necesidad_ajustado_pct.csv"),
 
 
 ################################################################################
-### 5. IGUAL QUE 25b, PERO PARA TODO EL PERIODO DE EXPANSIÓN (2021T3-2024T1) ###
-###                               (FIGURA 25c)                               ###
+###     REF-R95 5. IGUAL QUE 25b, PERO PARA TODO EL PERIODO DE EXPANSIÓN     ###
+###                       (2021T3-2024T1) (FIGURA 25c)                       ###
 ################################################################################
 
 # Muestra: los 1,965 sin Bansefi (no solo los que seguían sin sucursal en 2023T1).
@@ -376,8 +376,8 @@ guardar("fig25c_periodo_completo_grupo_necesidad_ajustada.png", function(claro) 
 write.csv(tab25h, file.path(reporte, "tab25h_periodo_completo_ajustado.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 
 ################################################################################
-###    5b. FIGURA 2 DEL REPORTE: LLEGADA SEGÚN EL MARGEN CONTINUO DE 2021    ###
-###                              (fig26, tab26)                              ###
+###  REF-R96 5b. FIGURA 2 DEL REPORTE: LLEGADA SEGÚN EL MARGEN CONTINUO DE   ###
+###                           2021 (fig26, tab26)                            ###
 ################################################################################
 
 # Margen con signo: % de la coalición de Morena menos % del bloque rival más votado,
@@ -448,7 +448,7 @@ write.csv(tab26, file.path(reporte, "tab26_margen_continuo.csv"), row.names = FA
 
 
 ################################################################################
-###     5c. FIGURA 1 DEL REPORTE: MOMENTO DE LLEGADA, COMPETIDOS VS. NO      ###
+### REF-R97 5c. FIGURA 1 DEL REPORTE: MOMENTO DE LLEGADA, COMPETIDOS VS. NO  ###
 ###                        COMPETIDOS (fig27, tab27)                         ###
 ################################################################################
 

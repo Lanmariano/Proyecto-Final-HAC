@@ -167,7 +167,7 @@ El sistema une cuatro cosas: **afirmación del reporte → línea de código →
 - **En el código**, cada afirmación del reporte tiene una etiqueta en un comentario, encima o al
   lado de la línea que la produce: `# REF-M07 ...`, `# REF-R42 ...`. La letra dice de qué bloque
   viene: **M** marginación (01), **B** bancos por trimestre (02), **V** bancos por municipio (03),
-  **E** electoral (04) y **R** scripts de Razo (05 a 18; 19 a 21 todavía no tienen etiquetas). Cada etiqueta vigente aparece una sola
+  **E** electoral (04) y **R** scripts de Razo (05 a 21). Cada etiqueta vigente aparece una sola
   vez en todo el proyecto.
 - **En el Excel**, la pestaña `04_Referencias_REF` tiene una fila por etiqueta: qué afirma, por
   qué, en qué script está, qué salida produce, la cifra y la fuente en APA.
