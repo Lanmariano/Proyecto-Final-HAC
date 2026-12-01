@@ -98,7 +98,7 @@ glimpse(clean_bm)               # REF-M13 COMPROBAMOS QUE EN EFECTO LA VARIABLE 
 clean_bm <- clean_bm |>         # REF-M14 NOS DESHACEMOS DE LAS COLUMNAS/VARIABLES QUE NO USAREMOS: 
   select(-c(                    # ANALF, SBASC, OVSDE, OVSEE, OVSAE, OVPT, VHAC & PO2SM.
     ANALF : VHAC, 
-    PO2SM,
+    PO2SM
     )
   )       
 
