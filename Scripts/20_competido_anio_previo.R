@@ -373,8 +373,7 @@ guardar("fig25c_periodo_completo_grupo_necesidad_ajustada.png", function(claro) 
 write.csv(tab25h, file.path(reporte, "tab25h_periodo_completo_ajustado.csv"), row.names = FALSE, fileEncoding = "UTF-8")
 
 ################################################################################
-###  REF-R96 5b. FIGURA 2 DEL REPORTE: LLEGADA SEGÚN EL MARGEN CONTINUO DE   ###
-###                           2021 (fig26, tab26)                            ###
+###   REF-R96 5b. LLEGADA SEGÚN EL MARGEN CONTINUO DE 2021 (fig26, tab26)    ###
 ################################################################################
 
 # Margen con signo: % de la coalición de Morena menos % del bloque rival más votado,
@@ -445,8 +444,8 @@ write.csv(tab26, file.path(reporte, "tab26_margen_continuo.csv"), row.names = FA
 
 
 ################################################################################
-### REF-R97 5c. FIGURA 1 DEL REPORTE: MOMENTO DE LLEGADA, COMPETIDOS VS. NO  ###
-###                        COMPETIDOS (fig27, tab27)                         ###
+###   REF-R97 5c. MOMENTO DE LLEGADA, COMPETIDOS VS. NO COMPETIDOS (fig27,   ###
+###                                  tab27)                                  ###
 ################################################################################
 
 # Panel A. Panel municipio x trimestre en riesgo (2021T3-2024T1; el municipio sale al recibir
