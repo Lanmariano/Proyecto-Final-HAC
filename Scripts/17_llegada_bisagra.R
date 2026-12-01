@@ -2,8 +2,6 @@
 ###                 17. ¿LLEGÓ MÁS A LOS MUNICIPIOS BISAGRA?                 ###
 ################################################################################
 
-# Versión mínima (30-nov): solo lo que cita el reporte (sección 5.4).
-#
 # Pregunta: entre los municipios sin sucursal en 2021T2, ¿el Banco del Bienestar llegó
 # más a los municipios DISPUTADOS ("bisagra") que a los bastiones de Morena o a los de
 # oposición?

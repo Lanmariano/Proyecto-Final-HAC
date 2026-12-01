@@ -2,21 +2,19 @@
 ###                        21. FIGURAS DEL DOCUMENTO                         ###
 ################################################################################
 
-# Versión mínima (30-nov): solo las cuatro figuras que usa el reporte. Las demás
-# (mapas, distancias, Morena por trimestre, coeficientes, curvas, paradoja, competidos)
-# están en la versión completa del 15_figuras_finales.R de Razo (fuera de este proyecto).
+# Solo las figuras que usa el reporte.
 #
 # Cada figura se guarda en dos versiones, en Output/figuras/:
 #   documento/figNN_*.png    300 dpi, fondo blanco, texto oscuro (para el documento)
 #   diapositivas/figNN_*.png 300 dpi, fondo transparente, texto claro (para Canva)
 #
-#   fig01 sucursales por trimestre                       (Figura 1 del reporte)
-#   fig02 llegadas por trimestre y elección de 2024      (Figura 4)
-#   fig13 premio electoral 2024                          (Figura 7)
-#   fig14 regresión simple contra múltiple               (Figura 2)
-#   Añadido 30-nov:
-#   fig28a escalera de especificaciones y fig28b llegada por decil (tab28, tab28b)
-#   fig29 resumen de asociaciones, misma especificación (Figura 4 nueva; tab29)
+#   fig01  sucursales por trimestre                      (Figura 1 del reporte)
+#   fig02  llegadas por trimestre y elección de 2024     (Figura 4)
+#   fig28a escalera de especificaciones                  (Figura 2A; tab28)
+#   fig28b llegada por decil de población                (Figura 2B; tab28b)
+#   fig29  resumen de asociaciones                       (Figura 7; tab29)
+#   fig13  premio electoral 2024 y fig14 regresión simple contra múltiple (apoyo; no van
+#          en el reporte)
 #
 # Paleta del proyecto: magenta = política / Morena; índigo = necesidad / marginación;
 # azul = banca / acceso financiero; casi negro = texto; grises = resto o referencia.
@@ -162,7 +160,7 @@ guardar("fig02_llegadas_trimestre_eleccion.png", function(claro) {
                        expand = expansion(add = c(0.6, 1.5))) +
     scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
     labs(title = sprintf("El %.1f%% de las primeras sucursales llegó en los últimos cuatro trimestres observados", pct_previo),
-         subtitle = "Municipios que recibieron su primera sucursal en cada trimestre (repartido parejo sería el 36.4%)",
+         subtitle = "Municipios que recibieron su primera sucursal en cada trimestre",
          x = NULL, y = "Municipios",
          caption = paste0("Municipios sin sucursal en 2021T2 que la recibieron (1,481); regla de persistencia. ",
                           fuente_cnbv, ".\nEl plan de expansión terminó en febrero de 2024; el ritmo también refleja la construcción.")) +
@@ -232,7 +230,7 @@ guardar("fig14_simple_vs_multiple.png", function(claro) {
          subtitle = "Coeficientes en puntos porcentuales (pp), con IC del 95%",
          x = "Puntos porcentuales", y = NULL,
          caption = paste("Municipios sin sucursal en 2021T2 (1,981); la fila del alcalde usa la muestra de 1,557.",
-                         "Simple: errores robustos. Múltiple: marginación, banca,\nlog(población), usos y costumbres",
+                         "Simple: errores robustos. Múltiple: marginación, banca,\nlog(población), usos y costumbres (competido: también voto de la coalición 2021)",
                          "y efectos fijos por estado, con errores agrupados por estado. La última fila tiene como resultado",
                          "el cambio del voto 2021-2024.")) +
     tema(claro) + theme(panel.grid.major.y = element_blank())
@@ -333,8 +331,9 @@ write.csv(tab28b, file.path(reporte, "tab28b_llegada_por_decil.csv"), row.names 
 ###                           MISMA ESPECIFICACIÓN                           ###
 ################################################################################
 
-# Todas las filas salen de tab19 (13_simple_vs_multiple.R), columna de deciles: efectos fijos
-# por estado, población en deciles, marginación, sin banca y usos y costumbres. Las variables
+# Todas las filas salen de tab19 (16_simple_vs_multiple.R), columna de deciles: efectos fijos
+# por estado, población en deciles, marginación, sin banca y usos y costumbres (la fila de
+# competido controla también el voto de la coalición 2021, como en el script 14). Las variables
 # continuas se reescalan a una desviación estándar (DE): marginación como −IM (más marginado)
 # y voto de la coalición de Morena 2021. Panel B: otra variable dependiente (cambio del voto
 # de la coalición 2021-2024).
@@ -380,8 +379,8 @@ guardar("fig29_resumen_asociaciones.png", function(claro) {
   (a / b) + patchwork::plot_layout(heights = c(5, 1.3)) +
     patchwork::plot_annotation(
       title = "Al comparar municipios de tamaño similar, solo la competencia electoral se asocia con la llegada",
-      subtitle = "Misma especificación en todas las filas: efectos fijos por estado y población en deciles",
-      caption = paste0("Modelos lineales de probabilidad (tab19, columna de deciles); controles: marginación, sin banca y usos y costumbres; errores agrupados por estado.\n",
+      subtitle = "Todas las filas: efectos fijos por estado y población en deciles",
+      caption = paste0("Modelos lineales de probabilidad (tab19, columna de deciles); controles: marginación, sin banca y usos y costumbres (competido: también voto de la coalición 2021); errores agrupados por estado.\n",
                        "Línea punteada: la estimación de competido. Las variables continuas se expresan en una desviación estándar. Alcalde de Morena: muestra de 1,557 municipios con alcalde de partido;\n",
                        "el resto, 1,974-1,981. Asociación, no causalidad."),
       theme = tema(claro) + theme(plot.caption = element_text(size = 7.8)))

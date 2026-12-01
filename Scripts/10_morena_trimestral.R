@@ -40,7 +40,7 @@
 #
 # Requiere haber corrido antes:
 #   05_sucursales_llegada.R  -> sucursales_llegada.csv
-#   02_morena_poder_2021T2.R -> morena_poder_2021T2.csv (y las copias de elecRetrns)
+#   07_morena_poder_2021T2.R -> morena_poder_2021T2.csv (y las copias de elecRetrns)
 
 ################################################################################
 ###                             PAQUETES Y RUTAS                             ###
@@ -357,7 +357,7 @@ notas <- tibble(nota = c(
   "morena_alcalde_mayoria = 1 si prop_morena_alcalde > 0.5.",
   "Extraordinarias: toma aproximada como 30 días después de la elección, nunca antes de la toma ordinaria del estado (alc_toma_aproximada = 1).",
   "Se usa el partido que ganó la elección; licencias, sustituciones y cambios de partido no se reflejan.",
-  "Fuente de resultados: elecRetrns (Magar), versión de GitHub. Fechas de toma: ver hoja calendario y el encabezado de 06_morena_trimestral.R."))
+  "Fuente de resultados: elecRetrns (Magar), versión de GitHub. Fechas de toma: ver hoja calendario y el encabezado de 10_morena_trimestral.R."))
 
 write_xlsx(list(alcalde = alcalde_excel, gobernador = gobernador_excel,
                 resumen_por_trimestre = por_trimestre, calendario_tomas = calendario_excel,

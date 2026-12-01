@@ -17,11 +17,9 @@
 #   Ojo con B: está condicionada a no haber recibido antes de 2023T2.
 #
 # Parte 2. Grupo electoral (bastión / intermedio / oposición; federal 2018 y 2021, umbral
-#   10 pp) x necesidad (k-means con marginación y banca, semilla fija; idéntico al del 17 de Razo,
-#   así que A, B y C son idénticos): conteos del año previo (tab25c) y porcentajes
+#   10 pp) x necesidad (k-means con marginación y banca, semilla fija; los grupos A, B y C
+#   son siempre los mismos): conteos del año previo (tab25c) y porcentajes
 #   AJUSTADOS por estandarización.
-#
-# Versión mínima (30-nov): solo lo que cita el reporte.
 #
 # Asociación, no causalidad.
 # Requiere: base_maestra_v2.csv (11) y voto_federal_morena.csv (14).
@@ -30,7 +28,6 @@
 #           Output/figuras/{documento,diapositivas}/fig24b_competido_dos_etapas_ajustada.png,
 #           fig25b_anio_previo_grupo_necesidad_ajustada.png y
 #           fig25c_periodo_completo_grupo_necesidad_ajustada.png
-#           Añadido 30-nov (figuras 1 y 2 del reporte):
 #           tab26_margen_continuo.csv y fig26_margen_continuo.png (sección 5b);
 #           tab27_competido_por_trimestre.csv, tab27b_incidencia_acumulada.csv y
 #           fig27a_competido_por_trimestre.png y fig27b_incidencia_acumulada.png (sección 5c). Requiere además tab20 (script 19).
@@ -108,8 +105,8 @@ datos <- base %>%
          llego_previo = recibio_bin == 1 & trim_llegada >= 8)     # 2023T2-2024T1
 stopifnot(nrow(datos) == 1965)
 
-# K-means: tres grupos de necesidad con marginación y banca (semilla fija; idéntico al de
-# 17_bisagra_necesidad.R, que no va en la entrega mínima).
+# K-means: tres grupos de necesidad con marginación y banca (semilla fija para que los
+# grupos salgan iguales cada vez que se corre).
 X <- scale(cbind(IM = datos$IM_2020, banca = log1p(datos$suc_bm_pc_2019)))
 set.seed(20261130)
 km <- kmeans(X, centers = 3, nstart = 50, iter.max = 100)
@@ -181,7 +178,7 @@ nombres_gr  <- c(bastion = "Bastión de Morena", intermedio = "Intermedio", opos
 # estado). Los porcentajes ajustados se obtienen por estandarización: con el modelo
 # estimado, se predice a TODOS los municipios de la muestra como si fueran del grupo g y se
 # promedia. Así las barras comparan grupos con la misma población, marginación, banca y
-# estado. Hallazgo (30-nov): la brecha cruda de los bastiones se explica sobre todo por su
+# estado. Resultado: la brecha cruda de los bastiones se explica sobre todo por su
 # tamaño (los bastiones pendientes tienen 2-3 mil habitantes); la de la oposición en B no.
 
 controles_aj <- c("log_pob", "IM_2020", "sin_banca_2019", "uyc", "factor(CVE_ENT)")

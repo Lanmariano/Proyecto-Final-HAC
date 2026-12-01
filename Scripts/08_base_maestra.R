@@ -9,8 +9,8 @@
 #
 # Requiere haber corrido antes:
 #   05_sucursales_llegada.R  -> sucursales_llegada.csv
-#   02_morena_poder_2021T2.R -> morena_poder_2021T2.csv
-#   morena_municipal_2018_2024.R -> morena_ayuntamientos_2018_2024_ancho.csv
+#   06_morena_municipal.R    -> morena_ayuntamientos_2018_2024_ancho.csv
+#   07_morena_poder_2021T2.R -> morena_poder_2021T2.csv
 #
 # Lo que NO entra aquí (va en archivo aparte, solo robustez): la marginación estimada
 # 2021-2025 y la serie anual del IMN.

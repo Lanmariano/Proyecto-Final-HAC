@@ -1,4 +1,4 @@
-if (!require ("pacman")) install.packages ("pacman")
+if (!require ("pacman")) install.packages ("pacman", repos = "https://cloud.r-project.org")
 pacman::p_load (here)
 here::i_am("00_master.R")
 
@@ -17,9 +17,9 @@ here::i_am("00_master.R")
 
 paquetes <- c("pacman", "here", "tidyverse", "dplyr", "tidyr", "stringr", # REVISAMOS QUE ESTEN
               "purrr", "sf", "writexl", "sandwich", "ggplot2",           # INSTALADOS LOS PAQUETES
-              "patchwork")
+              "patchwork", "lmtest")
 faltan <- paquetes[!paquetes %in% rownames(installed.packages())]        # QUE USAN LOS SCRIPTS
-if (length(faltan) > 0) install.packages(faltan)
+if (length(faltan) > 0) install.packages(faltan, repos = "https://cloud.r-project.org")  # CRAN OFICIAL
 
 ################################################################################
 ###                   ORDEN DE LOS SCRIPTS                                   ###
@@ -47,7 +47,8 @@ pasos <- c(                                   # DE MENOS A MAS: CADA PASO USA LO
   "Scripts/18_figuras_extra.R",               # tab24, tab24b, fig22, fig23
   "Scripts/19_riesgo_y_competidos.R",         # tab20, tab21
   "Scripts/20_competido_anio_previo.R",       # tab25 a tab27b, fig24b a fig27b (usa tab20)
-  "Scripts/21_figuras_finales.R"              # fig01, fig02, fig13, fig14, fig28a, fig28b, fig29; tab28 a tab29
+  "Scripts/21_figuras_finales.R",             # fig01, fig02, fig13, fig14, fig28a, fig28b, fig29; tab28 a tab29
+  "Scripts/22_modelo_principal.R"             # tab11, tab11b (modelo de la sección 4 completo)
 )
 
 ################################################################################

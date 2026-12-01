@@ -3,8 +3,7 @@
 ###                                COMPETIDOS                                ###
 ################################################################################
 
-# Versión mínima (30-nov): solo lo que cita el reporte. No modifica la base ni los otros
-# scripts.
+# No modifica la base ni los otros scripts.
 #
 # PARTE 1. Panel de riesgo (tiempo discreto): ¿la asociación con "competido" cambia en el
 #   año previo a la elección?

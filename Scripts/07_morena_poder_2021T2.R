@@ -2,7 +2,7 @@
 ###   07. ¿MORENA EN EL PODER EN 2021T2? ALCALDE Y GOBERNADOR EN FUNCIONES   ###
 ################################################################################
 
-# Reglas acordadas (24-nov-2026):
+# Reglas:
 #   - REF-R16 "Morena en el poder" = el alcalde EN FUNCIONES en 2021T2 (antes de la expansión),
 #     no el ganador de junio de 2021 (que tomó posesión después).
 #   - En la práctica: la última elección de ayuntamiento celebrada antes del 1 de junio

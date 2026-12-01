@@ -7,7 +7,7 @@
 # Opcional: Rscript Scripts/13_tablas.R "ruta/a/datos" "ruta/de/salida"
 # Dependencia: sandwich (modelos).
 #
-# Versión mínima (30-nov): solo las tablas que cita el reporte:
+# Tablas que cita el reporte:
 #   tab02 (muestra), tab08 (modelo B), tab13 (modelo C), tab14 (robustez) y tab15
 #   (validación del salto de 2022T1), más notas_tablas.csv.
 

@@ -2,7 +2,7 @@
 ### 05. SUCURSALES DEL BANCO DEL BIENESTAR: ESTRATO Y LLEGADA POR MUNICIPIO  ###
 ################################################################################
 
-# Reglas acordadas (24-nov-2026):
+# Reglas:
 #   - Universo: los 2,469 municipios de clean_base_marginacion (CONAPO 2020).
 #   - REF-R08 Línea base: 2021T2. Estrato Bansefi = tenía al menos una sucursal en 2021T2.
 #   - REF-R09 Ventana de llegada: 2021T3 a 2024T1. 2024T2 solo sirve para verificar la

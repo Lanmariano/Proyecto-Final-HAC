@@ -3,13 +3,13 @@
 ###   FUENTE: ERIC MAGAR, REPOSITORIO elecRetrns (aymu1970-on.coalAgg.csv)   ###
 ################################################################################
 
-# ¿Qué hace este script?
+# Pasos:
 #   1. Descarga la versión de GitHub de aymu1970-on.coalAgg.csv (una fila por elección
 #      municipal, con los votos de cada coalición ya sumados).
 #   2. Se queda con las elecciones de 2018, 2021 y 2024 y quita duplicados.
 #   3. Crea la dummy gana_morena (1 si ganó Morena o una coalición que la incluía).
 #   4. Guarda el margen de victoria y un margen "con signo" para Morena.
-#   5. Lo une con la lista completa de municipios (2,478) para que se vea quién no
+#   5. Lo une con la lista completa de municipios (2,469) para que se vea quién no
 #      tuvo elección.
 #   6. Compara con cifras de referencia y guarda los resultados.
 #
@@ -142,7 +142,7 @@ elecciones <- ay_anios |>
 ###                  VALIDACIÓN CONTRA CIFRAS DE REFERENCIA                  ###
 ################################################################################
 
-# REF-R05 Cifras de la versión de GitHub (24-nov-2026) con estas mismas reglas.
+# REF-R05 Cifras de la versión de GitHub con estas mismas reglas.
 referencia <- tibble(anio = anios,
                      ref_municipios = c(1608, 1903, 1800),
                      ref_gana_morena = c(345, 490, 739),
@@ -166,10 +166,8 @@ print(validacion)
 ################################################################################
 
 # REF-R06 Usamos los 2,469 municipios de CONAPO 2020 (clean_base_marginacion, el universo del
-# proyecto) para que la base tenga a todos, con NA donde no hubo elección.
-# Antes: los 2,478 de indicadores_marginacion_2025.csv, que salía de un script que quedó
-# fuera del proyecto. Los 2,469 están todos en esa lista; solo salen 9 municipios creados
-# después de 2020, que la base maestra no usa (cambio de integración, 29-nov).
+# proyecto) para que la base tenga a todos, con NA donde no hubo elección. Los municipios
+# creados después de 2020 no están en esa lista y la base maestra no los usa.
 municipios <- read.csv(here("Clean_Data", "clean_base_marginacion.csv"), encoding = "UTF-8",
                        colClasses = c(CVE_ENT = "character", CVE_MUN = "character")) |>
   select(CVE_MUN, NOM_MUN)

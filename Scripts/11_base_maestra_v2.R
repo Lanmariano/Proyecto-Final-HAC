@@ -1,16 +1,16 @@
 ################################################################################
-###  11. BASE MAESTRA v2: COLUMNAS PARA LAN, VECINOS Y MORENA POR TRIMESTRE  ###
+###   11. BASE MAESTRA v2: CONTROLES, VECINOS Y MORENA POR TRIMESTRE         ###
 ################################################################################
 
 # Parte de base_maestra.csv (script 08) y le agrega:
-#   - Columnas que pidió Lan (cuaderno 05, 29-nov):
+#   - Columnas de control:
 #       q_marg, q_banca, oaxaca, uyc, log_pob, recibio_bin, morena_gana_2021
 #   - Vecinos y distancias (script 09)   -> vecinos_distancias.csv (2024T1 y 2021T2)
 #   - Morena por trimestre (script 10)   -> morena_trimestral.csv
 # Guarda base_maestra_v2.csv / .rds y diccionario_base_maestra_v2.csv. La base maestra
 # original no se toca.
 #
-# Decisiones (Rodrigo, 29-nov):
+# Definiciones:
 #   - REF-R42 q_marg: quintil de IM_2020 entre los 2,469 municipios. 1 = MÁS marginado.
 #   - REF-R43 q_banca: 0 = sin banca comercial en 2019. Entre los que sí tenían, quintil de
 #     sucursales por 10 mil adultos con 1 = MÁS banca y 5 = menos banca.

@@ -18,6 +18,7 @@
 #   3  Recibió sucursal ~ alcalde de Morena la mayor parte de la ventana  (1,557)
 #   4  Recibió sucursal ~ voto federal coalición de Morena 2021 (+10 pp)
 #   5  Recibió sucursal ~ municipio competido en la federal 2021 (margen < 10 pp)
+#      (controla además el voto de la coalición 2021, como el modelo F4 del script 14)
 #   6  Cambio en el voto de la coalición 2021->2024 ~ recibió sucursal (0/1)
 #
 # No modifica la base maestra. Guarda:
@@ -115,7 +116,7 @@ resultados <- bind_rows(
   comparar(4, "Voto federal coalición de Morena 2021 (+10 pp)", datos, "recibio_100",
            "coal_2021_10", c(ctrl_necesidad, "uyc")),
   comparar(5, "Municipio competido en la federal 2021", datos, "recibio_100",
-           "competido_2021", c(ctrl_necesidad, "uyc")),
+           "competido_2021", c("coal_2021_10", ctrl_necesidad, "uyc")),
   comparar(6, "Premio: recibió sucursal → cambio del voto 2021-2024", datos,
            "cambio_coal_2021_2024", "recibio_bin", c(ctrl_necesidad, "uyc"))
 )

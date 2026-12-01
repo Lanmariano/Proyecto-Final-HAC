@@ -2,7 +2,7 @@
 ###   18. FIGURAS EXTRA: ROBUSTEZ SIN UN ESTADO Y LLEGADA POR MARGEN 2021    ###
 ################################################################################
 
-# Dos figuras propuestas en la lluvia de ideas del 30-nov:
+# Dos figuras de robustez:
 #
 #   P2  fig22_quitando_un_estado.png
 #       Se estima 32 veces cada modelo, quitando un estado a la vez:

@@ -23,7 +23,7 @@
 # y dip2021.csv (diputados federales por casilla) y ancillary/mun.yrs.csv (clave INE -> INEGI).
 #
 # REF-R71 Regresiones (MCO, efectos fijos por estado, errores agrupados por estado HC1 con ajuste,
-# IC con t de Student y G - 1 grados de libertad, igual que generar_tablas.R). El voto
+# IC con t de Student y G - 1 grados de libertad, igual que 13_tablas.R). El voto
 # entra por cada 10 puntos porcentuales.
 #   F1  recibió sucursal, los 1,981 sin Bansefi, voto de la coalición 2021
 #   F2  igual, en la muestra principal de 1,557

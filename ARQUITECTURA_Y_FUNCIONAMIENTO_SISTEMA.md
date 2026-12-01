@@ -2,7 +2,7 @@
 
 **Proyecto:** Banco del Bienestar: llegada de sucursales, marginación y Morena (2021T2 a 2024T1).
 **Curso:** Herramientas de Análisis Cuantitativo (Adrián Lucardi), ITAM, otoño 2026.
-**Autores del código:** Lan (scripts 01 a 04) y Rodrigo Razo (scripts 05 a 21).
+**Autores del código:** Lan (scripts 01 a 04) y Rodrigo Razo (scripts 05 a 22).
 
 Esta carpeta es autónoma: tiene los datos crudos, todo el código y lo necesario para regenerar
 cada base limpia, tabla y figura desde cero, sin depender de ninguna otra carpeta.
@@ -22,8 +22,8 @@ Rscript --vanilla 00_master.R
 
 O desde RStudio: abrir `lucardi_conapo_MASTER.Rproj`, abrir `00_master.R` y presionar **Source**.
 
-Al terminar debe aparecer una tabla `RESUMEN` con los 22 pasos en `OK` y el mensaje
-`TODO CORRIÓ: 22 pasos.` La corrida completa tarda entre un minuto y medio y cuatro minutos,
+Al terminar debe aparecer una tabla `RESUMEN` con los 23 pasos en `OK` y el mensaje
+`TODO CORRIÓ: 23 pasos.` La corrida completa tarda entre un minuto y medio y cuatro minutos,
 según la máquina; el paso más lento es `09_vecinos.R` (geometría de los polígonos municipales).
 
 Si un paso falla, `00_master.R` se detiene en ese paso y muestra las últimas 30 líneas del error.
@@ -39,7 +39,7 @@ lucardi_conapo_MASTER/
 ├── lucardi_conapo_MASTER.Rproj            Proyecto de RStudio (define la raíz para here())
 ├── ARQUITECTURA_Y_FUNCIONAMIENTO_SISTEMA.md   Este documento
 ├── Cross_Reference_Master.xlsx            Mapa de scripts, bases, variables y afirmaciones
-├── Scripts/                               01 a 21, uno por etapa
+├── Scripts/                               01 a 22, uno por etapa
 ├── Raw_Data/                              Datos crudos (solo lectura)
 │   ├── datos_marginacion/                 CONAPO 2020 y su diccionario
 │   ├── datos_sucursales_bienestar/        Sucursales del Banco del Bienestar (CNBV) y su LEEME.md
@@ -95,12 +95,13 @@ ninguna tabla dependa de algo que quedó en la memoria de RStudio.
 | 13 | `13_tablas.R` | Tablas del reporte: muestra, modelos B y C, robustez y validación. | 11, 12 | `tab02`, `tab08`, `tab13`, `tab14`, `tab15`, `notas_tablas.csv` |
 | 14 | `14_voto_federal.R` | Voto federal por Morena 2018 y 2021 y prueba política. | elecRetrns (dip2018, dip2021), 11 | `voto_federal_morena.csv`, `tab17` |
 | 15 | `15_eleccion_2024.R` | Elección 2024: llegadas previas y cambio del voto. | elecRetrns (dip2024), 11, 14 | `voto_federal_2024.csv`, `tab18` |
-| 16 | `16_simple_vs_multiple.R` | Regresión simple contra múltiple, y con población en deciles. | 11, 14, 15 | `tab19` |
+| 16 | `16_simple_vs_multiple.R` | Regresión simple contra múltiple, y con población en deciles (el modelo de competido controla además el voto de la coalición 2021). | 11, 14, 15 | `tab19` |
 | 17 | `17_llegada_bisagra.R` | Llegada a municipios bisagra frente a bastiones y oposición. | 11, 14 | `tab22` |
 | 18 | `18_figuras_extra.R` | Robustez quitando un estado a la vez y llegada por tramos del margen 2021. | 11, 14 | `tab24`, `tab24b`, `fig22`, `fig23` |
 | 19 | `19_riesgo_y_competidos.R` | Panel de riesgo (municipio x trimestre): competido x año previo a la elección; sensibilidad de "municipio competido" (umbrales, wild bootstrap, deciles). | 11, 14 | `tab20`, `tab21` |
 | 20 | `20_competido_anio_previo.R` | El año previo a la elección: competidos, grupos electorales y necesidad; margen continuo; llegada por trimestre. | 11, 14, 19 (`tab20`) | `tab25` a `tab27b`; `fig24b` a `fig27b` |
 | 21 | `21_figuras_finales.R` | Figuras del documento: sucursales y llegadas por trimestre, premio electoral, simple contra múltiple, escalera de necesidad, resumen de asociaciones. | 11, 12, 14, 15 (`tab18`), 16 (`tab19`) | `fig01`, `fig02`, `fig13`, `fig14`, `fig28a`, `fig28b`, `fig29`; `tab28`, `tab28b`, `tab29` |
+| 22 | `22_modelo_principal.R` | Modelo principal de la sección 4 con todos sus coeficientes (necesidad, competencia y alcalde; población en logaritmo y en deciles), errores agrupados por estado. | 11, 14 | `tab11`, `tab11b` |
 
 Los números de la columna **Lee** se refieren a la salida del script con ese número. La lista
 completa de archivos, con dimensiones, llave y codificación, está en la pestaña
@@ -152,6 +153,7 @@ más de 0, la corrida se detiene antes del paso 13.
 | sandwich | 3.1.3 | Errores estándar agrupados por estado (`vcovCL`, HC1) |
 | ggplot2 | 4.0.3 | Figuras |
 | patchwork | 1.3.2 | Une los dos paneles de `fig29` en una imagen (solo `21_figuras_finales.R`) |
+| lmtest | 0.9.40 | Pruebas e intervalos de los coeficientes con el estimador agrupado (`coeftest`, `coefci`; solo `22_modelo_principal.R`) |
 
 `sf` necesita las bibliotecas GDAL, GEOS y PROJ. En macOS vienen dentro del binario de CRAN, así
 que `install.packages("sf")` basta.
@@ -167,7 +169,7 @@ El sistema une cuatro cosas: **afirmación del reporte → línea de código →
 - **En el código**, cada afirmación del reporte tiene una etiqueta en un comentario, encima o al
   lado de la línea que la produce: `# REF-M07 ...`, `# REF-R42 ...`. La letra dice de qué bloque
   viene: **M** marginación (01), **B** bancos por trimestre (02), **V** bancos por municipio (03),
-  **E** electoral (04) y **R** scripts de Razo (05 a 21). Cada etiqueta vigente aparece una sola
+  **E** electoral (04) y **R** scripts de Razo (05 a 22). Cada etiqueta vigente aparece una sola
   vez en todo el proyecto.
 - **En el Excel**, la pestaña `04_Referencias_REF` tiene una fila por etiqueta: qué afirma, por
   qué, en qué script está, qué salida produce, la cifra y la fuente en APA.
@@ -221,7 +223,9 @@ también sus filas.
   `20_competido_anio_previo.R` (k-means de necesidad, `set.seed(20261130)`). Correr dos veces da
   archivos idénticos.
 - **Sin internet:** `06` y `07` traen la URL de las bases de Magar en GitHub, pero solo descargan
-  si el archivo no está en `Raw_Data/`. Como sí está, la corrida no usa internet.
+  si el archivo no está en `Raw_Data/`. Como sí está, la corrida no usa internet. La única
+  excepción es la primera corrida en una computadora a la que le falte algún paquete: `00_master.R`
+  lo instala desde CRAN (`cloud.r-project.org`).
 
 ---
 
